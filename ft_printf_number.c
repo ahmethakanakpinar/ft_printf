@@ -6,7 +6,7 @@
 /*   By: aakpinar <aakpinar@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 17:57:19 by aakpinar          #+#    #+#             */
-/*   Updated: 2026/12/21 17:57:19 by aakpinar         ###   ########.fr       */
+/*   Updated: 2026/12/21 17:58:07 by aakpinar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,4 +36,17 @@ void	ft_print_signed(t_print *p, int n)
 		nb = -nb;
 	}
 	ft_print_unsigned(p, nb, DECIMAL);
+}
+
+/* An address is printed in lowercase hexadecimal after "0x".
+** NULL is printed as (nil), like glibc does. */
+void	ft_print_pointer(t_print *p, void *ptr)
+{
+	if (ptr == NULL)
+		ft_put_str(p, "(nil)");
+	else
+	{
+		ft_put_str(p, "0x");
+		ft_print_unsigned(p, (unsigned long)ptr, HEX_LOWER);
+	}
 }
