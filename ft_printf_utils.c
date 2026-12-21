@@ -6,7 +6,7 @@
 /*   By: aakpinar <aakpinar@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 16:10:06 by aakpinar          #+#    #+#             */
-/*   Updated: 2026/12/21 16:12:28 by aakpinar         ###   ########.fr       */
+/*   Updated: 2026/12/21 17:57:19 by aakpinar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,4 +32,14 @@ void	ft_put_str(t_print *p, char *s)
 		ft_put_char(p, s[i]);
 		i++;
 	}
+}
+
+int	ft_str_len(char *s)
+{
+	int	len;
+
+	len = 0;
+	while (s[len] != '\0')
+		len++;
+	return (len);
 }
