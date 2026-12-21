@@ -6,7 +6,7 @@
 /*   By: aakpinar <aakpinar@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 16:10:06 by aakpinar          #+#    #+#             */
-/*   Updated: 2026/12/21 16:10:06 by aakpinar         ###   ########.fr       */
+/*   Updated: 2026/12/21 16:12:28 by aakpinar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,11 @@
 /* Prints the conversion c and returns 1, or returns 0 if c is unknown. */
 static int	print_conversion(t_print *p, char c)
 {
-	if (c == '%')
+	if (c == 'c')
+		ft_print_char(p, va_arg(p->args, int));
+	else if (c == 's')
+		ft_print_string(p, va_arg(p->args, char *));
+	else if (c == '%')
 		ft_put_char(p, '%');
 	else
 		return (0);
