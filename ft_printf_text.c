@@ -6,7 +6,7 @@
 /*   By: aakpinar <aakpinar@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 16:12:28 by aakpinar          #+#    #+#             */
-/*   Updated: 2026/12/21 16:12:28 by aakpinar         ###   ########.fr       */
+/*   Updated: 2026/12/23 09:46:01 by aakpinar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@ void	ft_print_char(t_print *p, int c)
 	ft_put_char(p, c);
 }
 
-/* A NULL string is printed as (null), like glibc does. */
 void	ft_print_string(t_print *p, char *s)
 {
 	if (s == NULL)
