@@ -6,7 +6,7 @@
 /*   By: aakpinar <aakpinar@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 09:46:01 by aakpinar          #+#    #+#             */
-/*   Updated: 2026/12/23 09:46:01 by aakpinar         ###   ########.fr       */
+/*   Updated: 2026/12/23 09:47:16 by aakpinar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,17 +37,26 @@ static int	print_conversion(t_print *p, char c)
 
 static int	convert(t_print *p, const char *format)
 {
-	if (format[0] == '\0')
+	int	i;
+	int	j;
+
+	i = ft_parse_format(p, format);
+	if (format[i] == '\0')
 	{
 		p->error = 1;
-		return (0);
+		return (i);
 	}
-	if (print_conversion(p, format[0]) == 0)
+	if (print_conversion(p, format[i]) == 0)
 	{
 		ft_put_char(p, '%');
-		ft_put_char(p, format[0]);
+		j = 0;
+		while (j <= i)
+		{
+			ft_put_char(p, format[j]);
+			j++;
+		}
 	}
-	return (1);
+	return (i + 1);
 }
 
 int	ft_printf(const char *format, ...)

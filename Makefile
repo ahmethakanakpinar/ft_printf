@@ -9,6 +9,7 @@ SRCS		= ft_printf.c \
 			  ft_printf_utils.c
 
 BONUS_SRCS	= ft_printf_bonus.c \
+			  ft_printf_parse_bonus.c \
 			  ft_printf_text_bonus.c \
 			  ft_printf_number_bonus.c \
 			  ft_printf_utils_bonus.c

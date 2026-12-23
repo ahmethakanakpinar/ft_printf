@@ -6,7 +6,7 @@
 /*   By: aakpinar <aakpinar@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 09:46:01 by aakpinar          #+#    #+#             */
-/*   Updated: 2026/12/23 09:46:01 by aakpinar         ###   ########.fr       */
+/*   Updated: 2026/12/23 09:47:16 by aakpinar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,18 @@ typedef struct s_print
 	va_list	args;
 	int		count;
 	int		error;
+	int		minus;
+	int		zero;
+	int		hash;
+	int		space;
+	int		plus;
+	int		width;
+	int		precision;
 }	t_print;
 
 int		ft_printf(const char *format, ...);
+
+int		ft_parse_format(t_print *p, const char *format);
 
 void	ft_print_char(t_print *p, int c);
 void	ft_print_string(t_print *p, char *s);
