@@ -6,7 +6,7 @@
 /*   By: aakpinar <aakpinar@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 09:46:01 by aakpinar          #+#    #+#             */
-/*   Updated: 2026/12/23 09:49:34 by aakpinar         ###   ########.fr       */
+/*   Updated: 2026/12/23 16:35:18 by aakpinar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,15 +29,20 @@ void	ft_print_number(t_print *p, unsigned long n, char *prefix, char *base)
 	int	spaces;
 
 	digits = ft_count_digits(n, ft_str_len(base));
+	if (n == 0 && p->precision == 0)
+		digits = 0;
 	zeros = 0;
-	if (p->zero == 1 && p->minus == 0)
+	if (p->precision > digits)
+		zeros = p->precision - digits;
+	else if (p->zero == 1 && p->minus == 0 && p->precision == -1)
 		zeros = p->width - ft_str_len(prefix) - digits;
 	spaces = p->width - ft_str_len(prefix) - zeros - digits;
 	if (p->minus == 0)
 		ft_put_chars(p, ' ', spaces);
 	ft_put_str(p, prefix);
 	ft_put_chars(p, '0', zeros);
-	put_digits(p, n, base);
+	if (digits > 0)
+		put_digits(p, n, base);
 	if (p->minus == 1)
 		ft_put_chars(p, ' ', spaces);
 }
@@ -64,7 +69,10 @@ void	ft_print_hex(t_print *p, unsigned int n, char c)
 void	ft_print_pointer(t_print *p, void *ptr)
 {
 	if (ptr == NULL)
+	{
+		p->precision = -1;
 		ft_print_string(p, "(nil)");
+	}
 	else
 		ft_print_number(p, (unsigned long)ptr, "0x", HEX_LOWER);
 }

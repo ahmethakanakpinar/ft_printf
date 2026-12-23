@@ -6,7 +6,7 @@
 /*   By: aakpinar <aakpinar@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 09:46:01 by aakpinar          #+#    #+#             */
-/*   Updated: 2026/12/23 09:49:34 by aakpinar         ###   ########.fr       */
+/*   Updated: 2026/12/23 16:35:18 by aakpinar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,13 +24,23 @@ void	ft_print_char(t_print *p, int c)
 void	ft_print_string(t_print *p, char *s)
 {
 	int	len;
+	int	i;
 
-	if (s == NULL)
+	if (s == NULL && (p->precision == -1 || p->precision >= 6))
 		s = "(null)";
+	else if (s == NULL)
+		s = "";
 	len = ft_str_len(s);
+	if (p->precision >= 0 && p->precision < len)
+		len = p->precision;
 	if (p->minus == 0)
 		ft_put_chars(p, ' ', p->width - len);
-	ft_put_str(p, s);
+	i = 0;
+	while (i < len)
+	{
+		ft_put_char(p, s[i]);
+		i++;
+	}
 	if (p->minus == 1)
 		ft_put_chars(p, ' ', p->width - len);
 }
