@@ -6,7 +6,7 @@
 /*   By: aakpinar <aakpinar@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 09:46:01 by aakpinar          #+#    #+#             */
-/*   Updated: 2026/12/23 09:47:16 by aakpinar         ###   ########.fr       */
+/*   Updated: 2026/12/23 09:49:34 by aakpinar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,9 @@ static int	print_conversion(t_print *p, char c)
 	else if (c == 'd' || c == 'i')
 		ft_print_signed(p, va_arg(p->args, int));
 	else if (c == 'u')
-		ft_print_unsigned(p, va_arg(p->args, unsigned int), DECIMAL);
-	else if (c == 'x')
-		ft_print_unsigned(p, va_arg(p->args, unsigned int), HEX_LOWER);
-	else if (c == 'X')
-		ft_print_unsigned(p, va_arg(p->args, unsigned int), HEX_UPPER);
+		ft_print_number(p, va_arg(p->args, unsigned int), "", DECIMAL);
+	else if (c == 'x' || c == 'X')
+		ft_print_hex(p, va_arg(p->args, unsigned int), c);
 	else if (c == '%')
 		ft_put_char(p, '%');
 	else
